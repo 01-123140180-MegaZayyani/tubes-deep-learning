@@ -1,0 +1,13 @@
+{
+  "run": "PreActResNet18_erm_1",
+  "name": "erm",
+  "seed": 1,
+  "alpha": 0.0,
+  "weight_decay": 0.0001,
+  "epochs": 200,
+  "final_test_acc": 94.5,
+  "final_test_error": 5.5,
+  "median_last10_test_acc": 94.435,
+  "median_last10_test_error": 5.564999999999998,
+  "best_test_acc": 94.54
+}

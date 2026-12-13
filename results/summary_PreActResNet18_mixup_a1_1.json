@@ -1,0 +1,13 @@
+{
+  "run": "PreActResNet18_mixup_a1_1",
+  "name": "mixup_a1",
+  "seed": 1,
+  "alpha": 1.0,
+  "weight_decay": 0.0001,
+  "epochs": 200,
+  "final_test_acc": 95.76,
+  "final_test_error": 4.239999999999995,
+  "median_last10_test_acc": 95.79,
+  "median_last10_test_error": 4.209999999999994,
+  "best_test_acc": 95.94
+}
