@@ -50,17 +50,11 @@ Repositori ini berisi kode sumber, bobot model terlatih, dan hasil eksperimen Tu
      ```
    *(Tambahkan flag `--resume` pada perintah yang sama untuk melanjutkan pelatihan dari checkpoint terakhir).*
 
-3. **Memuat Bobot Model Terlatih (`results/PreActResNet18_mixup_a1_1_weights.pt`):**
-   ```python
-   import torch
-   from train import ResNet18
-
-   device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-   model = ResNet18().to(device)
-   state_dict = torch.load('results/PreActResNet18_mixup_a1_1_weights.pt', map_location=device)
-   model.load_state_dict(state_dict)
-   model.eval()
+3. **Verifikasi Instan Bobot Model Terlatih & Plot Kurva Pelatihan:**
+   ```bash
+   python evaluate.py --weights results/PreActResNet18_mixup_a1_1_weights.pt --plot
    ```
+   Perintah ini mengevaluasi bobot terbaik pada test set CIFAR-10 dan menyimpan kurva ke `results/learning_curves.png`.
 
 ## Konfigurasi Eksperimen
 * **Dataset:** CIFAR-10 (50.000 latih, 10.000 uji; augmentasi *RandomCrop* 32x32 padding 4 dan *RandomHorizontalFlip*)

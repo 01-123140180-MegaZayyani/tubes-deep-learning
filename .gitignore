@@ -1,6 +1,5 @@
-checkpoint/
-*.pt
-*.pth
 data/
 __pycache__/
+*.pyc
 .ipynb_checkpoints/
+results/*.t7
