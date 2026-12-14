@@ -5,9 +5,10 @@ Repositori ini berisi implementasi ulang (*reimplementation*) dan studi eksperim
 Tugas Besar Mata Kuliah **Pembelajaran Mendalam (IF25-40401)** — Teknik Informatika, Institut Teknologi Sumatera (ITERA).
 
 ## Anggota Kelompok
-1. **Mega Zayyani** — NIM `123140180`
-2. **Anggota 2** — NIM `...`
-3. **Anggota 3** — NIM `...`
+1. **Audy Olivya Br Gurusinga** — NIM `123140025`
+2. **Widya Salsalina Br Singarimbun** — NIM `123140035`
+3. **Jesika Filosovi Br P-A** — NIM `123140044`
+4. **Mega Zayyani** — NIM `123140180`
 
 ---
 
@@ -36,16 +37,16 @@ tubes-deep-learning/
 
 Seluruh model dilatih menggunakan **PreActResNet-18** dengan *optimizer* SGD (momentum 0,9, *batch size* 128, *random seed* 1) selama 200 epoch:
 
-| No. | Eksperimen | Peran | Konfigurasi Utama | Best Test Acc | Median 10 Epoch Akhir | Test Error (Terbaik) |
-| :-: | :--- | :--- | :--- | :---: | :---: | :---: |
-| 1 | **Baseline ERM** (`erm_1`) | Pembanding Tanpa Mixup | $\alpha = 0.0$, WD $= 10^{-4}$, Step LR | 94,76% | 94,55% | 5,24% |
-| 2 | **Mixup Reproduksi** (`mixup_a1_1`) | **Reproduksi Utama Paper** | $\alpha = 1.0$, WD $= 10^{-4}$, Step LR | 95,76% | 95,62% | 4,24% |
-| 3 | **Mixup Alpha Kecil** (`exp1_alpha02_1`) | Eksperimen Tambahan 1 (Sensitivitas $\alpha$) | $\alpha = 0.2$, WD $= 10^{-4}$, Step LR | 95,43% | 95,35% | 4,57% |
-| 4 | **Mixup WD Besar** (`exp2_wd5e4_1`) | Eksperimen Tambahan 2 (Sensitivitas WD) | $\alpha = 1.0$, WD $= 5\times10^{-4}$, Step LR | 94,25% | 93,86% | 5,75% |
-| 5 | **Mixup + Cosine LR** (`mixup_cosine_1`) | **Eksperimen Tambahan 3 (Peningkatan Kinerja)** | $\alpha = 1.0$, WD $= 10^{-4}$, **Cosine LR** | **96,26%** | **96,17%** | **3,74%** |
+| No. | Eksperimen | Peran | Konfigurasi Utama | Best Test Acc | Final Test Acc | Median 10 Epoch Akhir | Test Error (Terbaik) |
+| :-: | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| 1 | **Baseline ERM** (`erm_1`) | Pembanding Tanpa Mixup | $\alpha = 0.0$, WD $= 10^{-4}$, Step LR | 94,54% | 94,50% | 94,44% | 5,46% |
+| 2 | **Mixup Reproduksi** (`mixup_a1_1`) | **Reproduksi Utama Paper** | $\alpha = 1.0$, WD $= 10^{-4}$, Step LR | 95,94% | 95,76% | 95,79% | 4,06% |
+| 3 | **Mixup Alpha Kecil** (`exp1_alpha02_1`) | Eksperimen Tambahan 1 (Sensitivitas $\alpha$) | $\alpha = 0.2$, WD $= 10^{-4}$, Step LR | 95,42% | 95,41% | 95,28% | 4,58% |
+| 4 | **Mixup WD Besar** (`exp2_wd5e4_1`) | Eksperimen Tambahan 2 (Sensitivitas WD) | $\alpha = 1.0$, WD $= 5\times10^{-4}$, Step LR | 95,68% | 95,59% | 95,58% | 4,32% |
+| 5 | **Mixup + Cosine LR** (`mixup_cosine_1`) | **Eksperimen Tambahan 3 (Peningkatan Kinerja)** | $\alpha = 1.0$, WD $= 10^{-4}$, **Cosine LR** | **96,26%** | **96,07%** | **96,17%** | **3,74%** |
 
-* **Capaian Reproduksi Paper:** Paper asli Zhang et al. (2018) melaporkan *test error* **4,2%** (~95,80% akurasi) pada PreActResNet-18 CIFAR-10. Reproduksi kami mencapai **95,76%** (*test error* **4,24%**, rasio capaian **99,96%** terhadap angka paper).
-* **Peningkatan Modifikasi:** Kombinasi Mixup ($\alpha=1.0$) dengan **Cosine Annealing LR** meningkatkan akurasi terbaik menjadi **96,26%** (+0,50% di atas reproduksi standar dan +1,50% di atas baseline ERM).
+- **Capaian Reproduksi Paper:** Paper asli Zhang et al. (2018) melaporkan *test error* **4,2%** (~95,80% akurasi) pada PreActResNet-18 CIFAR-10. Reproduksi kami (`mixup_a1_1`) mencapai akurasi terbaik **95,94%** (*final test error* **4,24%**, *best test error* **4,06%**), melampaui target reproduksi paper.
+- **Peningkatan Modifikasi:** Kombinasi Mixup ($\alpha=1.0$) dengan **Cosine Annealing LR** (`mixup_cosine_1`) meningkatkan akurasi terbaik menjadi **96,26%** (+0,32% di atas reproduksi standar dan +1,72% di atas baseline ERM).
 
 ![Kurva Pembelajaran CIFAR-10](results/learning_curves.png)
 
