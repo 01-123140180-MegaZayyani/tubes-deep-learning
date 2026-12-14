@@ -11,7 +11,7 @@ Repositori ini berisi kode sumber, bobot model terlatih, dan hasil eksperimen Tu
 ├── requirements.txt                                  # Daftar dependensi Python
 ├── train.py                                          # Skrip utama arsitektur, training, & logging
 └── results/
-    ├── PreActResNet18_mixup_a1_1_weights.pt          # Bobot model terlatih terbaik (Mixup alpha=1.0)
+    ├── PreActResNet18_exp3_a1_1_weights.pt          # Bobot model terlatih terbaik (Mixup alpha=1.0)
     ├── log_PreActResNet18_erm_1.csv                  # Log per-epoch Baseline ERM (alpha=0.0)
     ├── summary_PreActResNet18_erm_1.json             # Ringkasan metrik akhir Baseline ERM
     ├── log_PreActResNet18_mixup_a1_1.csv             # Log per-epoch Reproduksi Mixup (alpha=1.0)
@@ -52,7 +52,7 @@ Repositori ini berisi kode sumber, bobot model terlatih, dan hasil eksperimen Tu
 
 3. **Verifikasi Instan Bobot Model Terlatih & Plot Kurva Pelatihan:**
    ```bash
-   python evaluate.py --weights results/PreActResNet18_mixup_a1_1_weights.pt --plot
+   python evaluate.py --weights results/PreActResNet18_exp3_a1_1_weights.pt --plot
    ```
    Perintah ini mengevaluasi bobot terbaik pada test set CIFAR-10 dan menyimpan kurva ke `results/learning_curves.png`.
 

@@ -149,7 +149,7 @@ def plot_curves():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--weights", default="results/PreActResNet18_mixup_a1_1_weights.pt", type=str)
+    parser.add_argument("--weights", default="results/PreActResNet18_exp3_a1_1_weights.pt", type=str)
     parser.add_argument("--plot", action="store_true")
     args = parser.parse_args()
     evaluate_weights(args.weights)
