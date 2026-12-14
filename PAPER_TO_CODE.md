@@ -52,3 +52,16 @@ Selain reproduksi utama paper (**ERM** dan **Mixup $\alpha=1.0$**), kelompok kam
 4. **Eksperimen Tambahan 2 — Variasi Regularisasi L2 (`exp2_wd5e4`, $\alpha = 1.0$, `weight_decay` $= 5 \times 10^{-4}$):**
    * Diatur melalui flag `--alpha 1 --decay 5e-4` (meningkatkan penalti L2 pada optimizer SGD di **baris 155–156** sebesar $5\times$).
    * Menghasilkan *best test accuracy* **95.68%** (*final test error* **4.41%**), menunjukkan bahwa peningkatan *weight decay* berlebih saat dipadukan dengan Mixup $\alpha = 1.0$ sedikit menekan kapasitas model dibanding `weight_decay` $10^{-4}$.
+
+---
+
+## 6. Pemetaan Modifikasi Eksperimen: Cosine Annealing Learning Rate
+
+Untuk meningkatkan konvergensi dan generalisasi pada eksperimen modifikasi terbaik (`mixup_cosine`), jadwal penurunan *learning rate* bertahap (*step decay* pada epoch 100 dan 150) dari paper asli digantikan dengan jadwal *Cosine Annealing* tanpa *restart* (Loshchilov & Hutter, ICLR 2017):
+
+$$\eta_t = \frac{1}{2} \eta_0 \left(1 + \cos\left(\frac{\pi t}{T}\right)\right)$$
+
+di mana $\eta_0 = 0.1$ adalah *learning rate* awal, $t$ adalah indeks epoch saat ini ($0 \le t < T$), dan $T = 200$ adalah total epoch pelatihan.
+
+* **Lokasi Implementasi:** `train.py` pada fungsi `set_learning_rate(optimizer, epoch)` (diaktifkan melalui argumen CLI `--cosine`).
+* **Dampak Empiris:** Menghilangkan penurunan *learning rate* mendadak pada epoch 100 dan 150, menurunkan *test error* terbaik dari **4,24%** (Step Decay, akurasi 95,76%) menjadi **3,74%** (Cosine LR, akurasi terbaik **96,26%**).

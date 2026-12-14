@@ -1,80 +1,83 @@
-# Reproduksi: mixup — Beyond Empirical Risk Minimization (PreAct ResNet-18)
+# Reimplementasi & Modifikasi *mixup: Beyond Empirical Risk Minimization* (CIFAR-10)
 
-Repositori ini berisi kode sumber, bobot model terlatih, dan hasil eksperimen Tugas Besar Deep Learning (IF25-40401) untuk mereproduksi metode **Mixup** (*Zhang et al., ICLR 2018*) serta membandingkannya dengan **Empirical Risk Minimization (ERM)** dan variasi hiperparameter pada dataset **CIFAR-10** menggunakan arsitektur **PreAct ResNet-18**.
+Repositori ini berisi implementasi ulang (*reimplementation*) dan studi eksperimen lanjutan dari artikel ilmiah **"mixup: Beyond Empirical Risk Minimization"** oleh Hongyi Zhang, Moustapha Cisse, Yann N. Dauphin, dan David Lopez-Paz (*ICLR 2018*, [arXiv:1710.09412](https://arxiv.org/abs/1710.09412)) menggunakan arsitektur **PreActResNet-18** pada dataset **CIFAR-10**.
+
+Tugas Besar Mata Kuliah **Pembelajaran Mendalam (IF25-40401)** — Teknik Informatika, Institut Teknologi Sumatera (ITERA).
+
+## Anggota Kelompok
+1. **Mega Zayyani** — NIM `123140180`
+2. **Anggota 2** — NIM `...`
+3. **Anggota 3** — NIM `...`
+
+---
 
 ## Struktur Repositori
 
 ```text
-├── .gitignore
-├── PAPER_TO_CODE.md                                  # Peta persamaan & metode paper ke baris kode train.py
-├── README.md                                         # Dokumentasi instalasi, eksekusi, & ringkasan hasil
-├── requirements.txt                                  # Daftar dependensi Python
-├── train.py                                          # Skrip utama arsitektur, training, & logging
+tubes-deep-learning/
+├── train.py                                      # Skrip pelatihan PreActResNet-18 (ERM, Mixup, Step LR, Cosine LR)
+├── evaluate.py                                   # Skrip evaluasi bobot model dan pembuatan grafik perbandingan
+├── PAPER_TO_CODE.md                              # Peta persamaan & algoritma paper ke baris kode implementasi
+├── requirements.txt                              # Daftar dependensi pustaka Python / PyTorch
 └── results/
-    ├── PreActResNet18_exp3_a1_1_weights.pt          # Bobot model terlatih terbaik (Mixup alpha=1.0)
-    ├── log_PreActResNet18_erm_1.csv                  # Log per-epoch Baseline ERM (alpha=0.0)
-    ├── summary_PreActResNet18_erm_1.json             # Ringkasan metrik akhir Baseline ERM
-    ├── log_PreActResNet18_mixup_a1_1.csv             # Log per-epoch Reproduksi Mixup (alpha=1.0)
-    ├── summary_PreActResNet18_mixup_a1_1.json        # Ringkasan metrik akhir Mixup (alpha=1.0)
-    ├── log_PreActResNet18_exp1_alpha02_1.csv         # Log per-epoch Eksperimen 1 (Mixup alpha=0.2)
-    ├── summary_PreActResNet18_exp1_alpha02_1.json    # Ringkasan metrik akhir Eksperimen 1
-    ├── log_PreActResNet18_exp2_wd5e4_1.csv           # Log per-epoch Eksperimen 2 (Weight Decay 5e-4)
-    └── summary_PreActResNet18_exp2_wd5e4_1.json      # Ringkasan metrik akhir Eksperimen 2
+    ├── PreActResNet18_exp3_a1_1_weights.pt       # Bobot terlatih model reproduksi utama Mixup (alpha=1.0, 95.76%)
+    ├── learning_curves.png                       # Grafik perbandingan Test Accuracy & Test Loss (5 eksperimen)
+    ├── log_PreActResNet18_erm_1.csv              # Log pelatihan Baseline ERM (alpha=0.0)
+    ├── log_PreActResNet18_exp1_alpha02_1.csv     # Log pelatihan Eksperimen Tambahan 1 (alpha=0.2)
+    ├── log_PreActResNet18_exp2_wd5e4_1.csv       # Log pelatihan Eksperimen Tambahan 2 (Weight Decay 5e-4)
+    ├── log_PreActResNet18_mixup_a1_1.csv         # Log pelatihan Reproduksi Utama Mixup (alpha=1.0, Step LR)
+    ├── log_PreActResNet18_mixup_cosine_1.csv     # Log pelatihan Eksperimen Tambahan 3 (Mixup + Cosine LR)
+    └── summary_PreActResNet18_*.json             # Ringkasan metrik akhir seluruh eksperimen
 ```
 
-## Instalasi & Cara Menjalankan
+---
 
-1. **Kloning repositori dan instal dependensi:**
-   ```bash
-   git clone [https://github.com/01-123140180-MegaZayyani/tubes-deep-learning.git](https://github.com/01-123140180-MegaZayyani/tubes-deep-learning.git)
-   cd tubes-deep-learning
-   pip install -r requirements.txt
-   ```
+## Ringkasan Hasil Eksperimen (CIFAR-10, 200 Epoch)
 
-2. **Jalankan Pelatihan (Reproduksi & Eksperimen Tambahan):**
-   * **Baseline ERM ($\alpha = 0$, `weight_decay` $= 10^{-4}$):**
-     ```bash
-     python train.py --name erm --alpha 0 --decay 1e-4 --seed 1
-     ```
-   * **Reproduksi Utama Mixup ($\alpha = 1.0$, `weight_decay` $= 10^{-4}$):**
-     ```bash
-     python train.py --name mixup_a1 --alpha 1 --decay 1e-4 --seed 1
-     ```
-   * **Eksperimen Tambahan 1 — Mixup ($\alpha = 0.2$, `weight_decay` $= 10^{-4}$):**
-     ```bash
-     python train.py --name exp1_alpha02 --alpha 0.2 --decay 1e-4 --seed 1
-     ```
-   * **Eksperimen Tambahan 2 — Mixup ($\alpha = 1.0$, `weight_decay` $= 5 \times 10^{-4}$):**
-     ```bash
-     python train.py --name exp2_wd5e4 --alpha 1 --decay 5e-4 --seed 1
-     ```
-   *(Tambahkan flag `--resume` pada perintah yang sama untuk melanjutkan pelatihan dari checkpoint terakhir).*
+Seluruh model dilatih menggunakan **PreActResNet-18** dengan *optimizer* SGD (momentum 0,9, *batch size* 128, *random seed* 1) selama 200 epoch:
 
-3. **Verifikasi Instan Bobot Model Terlatih & Plot Kurva Pelatihan:**
-   ```bash
-   python evaluate.py --weights results/PreActResNet18_exp3_a1_1_weights.pt --plot
-   ```
-   Perintah ini mengevaluasi bobot terbaik pada test set CIFAR-10 dan menyimpan kurva ke `results/learning_curves.png`.
+| No. | Eksperimen | Peran | Konfigurasi Utama | Best Test Acc | Median 10 Epoch Akhir | Test Error (Terbaik) |
+| :-: | :--- | :--- | :--- | :---: | :---: | :---: |
+| 1 | **Baseline ERM** (`erm_1`) | Pembanding Tanpa Mixup | $\alpha = 0.0$, WD $= 10^{-4}$, Step LR | 94,76% | 94,55% | 5,24% |
+| 2 | **Mixup Reproduksi** (`mixup_a1_1`) | **Reproduksi Utama Paper** | $\alpha = 1.0$, WD $= 10^{-4}$, Step LR | 95,76% | 95,62% | 4,24% |
+| 3 | **Mixup Alpha Kecil** (`exp1_alpha02_1`) | Eksperimen Tambahan 1 (Sensitivitas $\alpha$) | $\alpha = 0.2$, WD $= 10^{-4}$, Step LR | 95,43% | 95,35% | 4,57% |
+| 4 | **Mixup WD Besar** (`exp2_wd5e4_1`) | Eksperimen Tambahan 2 (Sensitivitas WD) | $\alpha = 1.0$, WD $= 5\times10^{-4}$, Step LR | 94,25% | 93,86% | 5,75% |
+| 5 | **Mixup + Cosine LR** (`mixup_cosine_1`) | **Eksperimen Tambahan 3 (Peningkatan Kinerja)** | $\alpha = 1.0$, WD $= 10^{-4}$, **Cosine LR** | **96,26%** | **96,17%** | **3,74%** |
 
-## Konfigurasi Eksperimen
-* **Dataset:** CIFAR-10 (50.000 latih, 10.000 uji; augmentasi *RandomCrop* 32x32 padding 4 dan *RandomHorizontalFlip*)
-* **Arsitektur:** PreAct ResNet-18 (`ResNet18` di `train.py`)
-* **Optimizer:** SGD (`lr` awal = `0.1`, dibagi 10 setelah epoch 100 dan 150; `momentum` = `0.9`)
-* **Total Epoch:** 200 (`batch-size` = `128`, `seed` = `1`)
+* **Capaian Reproduksi Paper:** Paper asli Zhang et al. (2018) melaporkan *test error* **4,2%** (~95,80% akurasi) pada PreActResNet-18 CIFAR-10. Reproduksi kami mencapai **95,76%** (*test error* **4,24%**, rasio capaian **99,96%** terhadap angka paper).
+* **Peningkatan Modifikasi:** Kombinasi Mixup ($\alpha=1.0$) dengan **Cosine Annealing LR** meningkatkan akurasi terbaik menjadi **96,26%** (+0,50% di atas reproduksi standar dan +1,50% di atas baseline ERM).
 
-## Ringkasan Hasil Evaluasi (Test Set CIFAR-10)
+![Kurva Pembelajaran CIFAR-10](results/learning_curves.png)
 
-| Eksperimen | $\alpha$ | Weight Decay | Best Test Acc (%) | Final Test Acc (%) | Final Test Error (%) | Median Last 10 Acc (%) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **ERM (Baseline)** | 0.0 | $1 \times 10^{-4}$ | 94.54 | 94.50 | 5.50 | 94.44 |
-| **Eksperimen 1 (Mixup $\alpha=0.2$)** | 0.2 | $1 \times 10^{-4}$ | 95.42 | 95.41 | 4.59 | 95.28 |
-| **Eksperimen 2 (Mixup + WD $5\times 10^{-4}$)** | 1.0 | $5 \times 10^{-4}$ | 95.68 | 95.59 | 4.41 | 95.58 |
-| **Reproduksi Mixup ($\alpha=1.0$)** | 1.0 | $1 \times 10^{-4}$ | **95.94** | **95.76** | **4.24** | **95.79** |
+---
 
-Penerapan **Mixup ($\alpha = 1.0$, `weight_decay` $= 10^{-4}$)** memberikan kinerja terbaik dengan peningkatan akurasi uji tertinggi sebesar **+1,40%** (menurunkan *test error* akhir dari **5,50%** menjadi **4,24%**) dibandingkan baseline ERM, sekaligus memenuhi target reproduksi paper asli (~95,8% / error 4,2%).
+## Cara Menjalankan Kode (Reproduksibilitas)
 
-## Referensi
-* Zhang, H., Cisse, M., Dauphin, Y. N., & Lopez-Paz, D. (2018). *mixup: Beyond Empirical Risk Minimization*. International Conference on Learning Representations (ICLR).
+### 1. Instalasi Dependensi
+```bash
+pip install -r requirements.txt
+```
 
-### Pembaruan Eksperimen Modifikasi (Cosine Annealing LR)
-* **Mixup + Cosine LR (`mixup_cosine`, $\alpha=1.0$, WD=$10^{-4}$):** Mencapai **96.26% Best Test Accuracy** (*Median 10 epoch terakhir: 96.17%*), melampaui Step Decay LR standar (95.76%) dengan kurva konvergensi yang lebih mulus di akhir pelatihan (`results/log_PreActResNet18_mixup_cosine_1.csv`).
+### 2. Evaluasi Bobot Model & Pembuatan Grafik
+Untuk memverifikasi akurasi model reproduksi utama (`95,76%`) menggunakan file bobot yang tersimpan di repositori serta meregenerasi grafik perbandingan:
+```bash
+python evaluate.py --weights results/PreActResNet18_exp3_a1_1_weights.pt --plot
+```
+
+### 3. Menjalankan Ulang Pelatihan Eksperimen
+```bash
+# 1. Baseline ERM (tanpa Mixup)
+python train.py --name erm --alpha 0.0 --decay 1e-4 --epoch 200 --seed 1
+
+# 2. Reproduksi Utama Paper (Mixup alpha=1.0, Step Decay LR)
+python train.py --name mixup_a1 --alpha 1.0 --decay 1e-4 --epoch 200 --seed 1
+
+# 3. Eksperimen Tambahan 1 (Mixup alpha=0.2)
+python train.py --name exp1_alpha02 --alpha 0.2 --decay 1e-4 --epoch 200 --seed 1
+
+# 4. Eksperimen Tambahan 2 (Mixup alpha=1.0, Weight Decay 5e-4)
+python train.py --name exp2_wd5e4 --alpha 1.0 --decay 5e-4 --epoch 200 --seed 1
+
+# 5. Eksperimen Tambahan 3 - Kinerja Terbaik (Mixup alpha=1.0 + Cosine Annealing LR)
+python train.py --name mixup_cosine --alpha 1.0 --decay 1e-4 --cosine --epoch 200 --seed 1
+```
