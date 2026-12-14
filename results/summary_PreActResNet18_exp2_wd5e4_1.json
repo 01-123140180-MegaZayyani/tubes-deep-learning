@@ -1,0 +1,13 @@
+{
+  "run": "PreActResNet18_exp2_wd5e4_1",
+  "name": "exp2_wd5e4",
+  "seed": 1,
+  "alpha": 1.0,
+  "weight_decay": 0.0005,
+  "epochs": 200,
+  "final_test_acc": 95.59,
+  "final_test_error": 4.409999999999997,
+  "median_last10_test_acc": 95.58,
+  "median_last10_test_error": 4.420000000000002,
+  "best_test_acc": 95.68
+}
