@@ -75,3 +75,6 @@ Penerapan **Mixup ($\alpha = 1.0$, `weight_decay` $= 10^{-4}$)** memberikan kine
 
 ## Referensi
 * Zhang, H., Cisse, M., Dauphin, Y. N., & Lopez-Paz, D. (2018). *mixup: Beyond Empirical Risk Minimization*. International Conference on Learning Representations (ICLR).
+
+### Pembaruan Eksperimen Modifikasi (Cosine Annealing LR)
+* **Mixup + Cosine LR (`mixup_cosine`, $\alpha=1.0$, WD=$10^{-4}$):** Mencapai **96.26% Best Test Accuracy** (*Median 10 epoch terakhir: 96.17%*), melampaui Step Decay LR standar (95.76%) dengan kurva konvergensi yang lebih mulus di akhir pelatihan (`results/log_PreActResNet18_mixup_cosine_1.csv`).

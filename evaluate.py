@@ -119,12 +119,14 @@ def plot_curves():
         "Mixup (alpha=0.2, WD=1e-4)": "results/log_PreActResNet18_exp1_alpha02_1.csv",
         "Mixup (alpha=1.0, WD=5e-4)": "results/log_PreActResNet18_exp2_wd5e4_1.csv",
         "Mixup (alpha=1.0, WD=1e-4)": "results/log_PreActResNet18_mixup_a1_1.csv",
+        "Mixup + Cosine LR (alpha=1.0)": "results/log_PreActResNet18_mixup_cosine_1.csv",
     }
-    plt.figure(figsize=(11, 4.5))
+    plt.figure(figsize=(11.5, 4.8))
     plt.subplot(1, 2, 1)
     for label, path in experiments.items():
         if os.path.exists(path):
             df = pd.read_csv(path)
+            df.columns = [c.strip().replace(" ", "_") for c in df.columns]
             plt.plot(df["epoch"], df["test_acc"], label=label)
     plt.title("Test Accuracy per Epoch (CIFAR-10)")
     plt.xlabel("Epoch")
@@ -136,6 +138,7 @@ def plot_curves():
     for label, path in experiments.items():
         if os.path.exists(path):
             df = pd.read_csv(path)
+            df.columns = [c.strip().replace(" ", "_") for c in df.columns]
             plt.plot(df["epoch"], df["test_loss"], label=label)
     plt.title("Test Loss per Epoch (CIFAR-10)")
     plt.xlabel("Epoch")
