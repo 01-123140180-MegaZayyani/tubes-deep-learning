@@ -28,6 +28,7 @@ parser.add_argument('--alpha', default=1., type=float, help='alpha mixup (0 = ER
 parser.add_argument('--data-root', default='./data', type=str)
 parser.add_argument('--workers', default=2, type=int)
 parser.add_argument('--save-every', default=5, type=int, help='simpan checkpoint tiap N epoch')
+parser.add_argument('--cosine', action='store_true', help='gunakan jadwal cosine annealing LR')
 args = parser.parse_args()
 
 use_cuda = torch.cuda.is_available()
